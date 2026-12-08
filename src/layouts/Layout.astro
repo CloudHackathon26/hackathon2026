@@ -1,0 +1,24 @@
+---
+const { title, number, eyebrow, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111713" />
+    <title>{title} — Cloud Platform</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar"><span class="brand"><span class="brand-icon">✳</span> CLOUD PLATFORM <span class="brand-muted">/ SIDE QUESTS</span></span><span class="top-right">A LITTLE LESS SERIOUS <span class="status-dot"></span></span></header>
+      <section class="intro"><div class="eyebrow"><span class="eyebrow-line"></span> {eyebrow} <span class="number">/ {number}</span></div><h1>{title}<span class="period">.</span></h1><p>{description}</p></section>
+      <slot />
+      <footer><span>BUILT FOR THE PEOPLE BEHIND THE PLATFORM</span><span>PLEASE DO NOT USE IN PRODUCTION <span class="footer-star">✳</span></span></footer>
+    </main>
+  </body>
+</html>
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+  :root{font-family:'Space Grotesk',sans-serif;color:#e8eee7;background:#111713;font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 48%,#1d2b20 0,#111713 55%);min-height:100vh}button{font:inherit}.shell{max-width:1320px;margin:auto;padding:0 7%;min-height:100vh;display:flex;flex-direction:column}.topbar{height:88px;border-bottom:1px solid #39443a;display:flex;justify-content:space-between;align-items:center;font:500 10px 'DM Mono',monospace;letter-spacing:.12em}.brand{color:#eef6e9}.brand-icon{font-size:24px;color:#bbf46b;vertical-align:middle;margin-right:10px}.brand-muted,.top-right{color:#839186}.status-dot{display:inline-block;width:7px;height:7px;background:#bef56d;border-radius:50%;margin-left:13px;box-shadow:0 0 12px #bef56d}.intro{padding-top:70px;max-width:760px}.eyebrow,.micro{font:500 10px 'DM Mono',monospace;letter-spacing:.14em;color:#bbf46b;text-transform:uppercase}.eyebrow-line{display:inline-block;width:28px;border-top:1px solid #bbf46b;vertical-align:middle;margin-right:10px}.number{color:#718072;margin-left:8px}h1{font-size:clamp(48px,7vw,92px);letter-spacing:-.07em;line-height:.98;margin:24px 0 20px;font-weight:600}.period{color:#bdf56f}.intro p{font-size:17px;line-height:1.6;color:#9da99c;margin:0;max-width:580px}.app-card{margin:50px 0 80px;border:1px solid #3b4b3b;background:#19231b;min-height:360px;position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}.card-copy{padding:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.card-copy h2{font-size:clamp(26px,3vw,40px);letter-spacing:-.045em;line-height:1.1;margin:18px 0}.card-copy p{color:#9caa9c;line-height:1.6;max-width:420px;margin:0 0 28px}.action{border:0;background:#bdf56f;color:#152011;padding:17px 22px;min-width:180px;text-align:left;font-weight:700;cursor:pointer;display:inline-flex;justify-content:space-between;gap:30px;transition:background .2s,transform .2s}.action:hover{background:#d3ff94;transform:translateY(-2px)}.action:focus-visible{outline:3px solid white;outline-offset:4px}.action:disabled{opacity:.55;cursor:wait}.visual{position:relative;min-height:350px;display:flex;align-items:center;justify-content:center;background:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:40px 40px;border-left:1px solid #3b4b3b}.visual:before,.visual:after{content:'';position:absolute;width:70%;height:70%;border:1px solid #aeea6120;border-radius:50%}.visual:after{width:50%;height:50%}.result{color:#e9f0e7!important;font-size:20px;line-height:1.45!important;min-height:58px}.small-note{font:10px 'DM Mono',monospace;color:#819080;margin-top:22px;letter-spacing:.06em}.glyph{font-size:120px;color:#bdf56f;z-index:1;text-shadow:0 0 65px #bdf56f44}.visual-label{position:absolute;bottom:24px;right:24px;color:#778a76;font:10px 'DM Mono',monospace;letter-spacing:.1em}footer{margin-top:auto;border-top:1px solid #39443a;min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#78867a;font:9px 'DM Mono',monospace;letter-spacing:.11em}.footer-star{color:#bdf56f;font-size:16px;margin-left:8px}@media(max-width:700px){.shell{padding:0 6%}.topbar{height:70px}.top-right{display:none}.intro{padding-top:50px}.app-card{grid-template-columns:1fr;margin:35px 0 50px}.card-copy{padding:30px}.visual{border-left:0;border-top:1px solid #3b4b3b;min-height:280px;order:-1}footer{font-size:8px;line-height:1.6}}
+</style>

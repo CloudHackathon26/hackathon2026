@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Emergency Deployment Button" number="05" eyebrow="What could go wrong" description="For those moments when the only sensible option is a very big button.">
+<section class="app-card"><div class="card-copy"><span class="micro">SIMULATION / NO SYSTEMS HARMED</span><h2>Push your luck.</h2><p id="result" class="result" aria-live="polite">Ready when you are. The imaginary stakeholders are watching.</p><button class="action" id="deploy">DEPLOY NOW <span>↗</span></button><span class="small-note">THIS IS A SIMULATION, PROMISE</span></div><div class="visual"><div class="emergency" id="light">DEPLOY</div><span class="visual-label">FIG. 05 / SHIP IT</span></div></section>
+</Layout>
+<style>.emergency{z-index:1;width:170px;height:170px;border-radius:50%;background:#e8664d;border:12px solid #9c4435;box-shadow:0 12px 0 #602c28,0 20px 40px #0007;display:grid;place-items:center;color:#fff4df;font:700 17px 'DM Mono',monospace;letter-spacing:.08em}.emergency.running{animation:pulse .55s infinite alternate}@keyframes pulse{to{transform:translateY(9px);box-shadow:0 3px 0 #602c28,0 0 50px #ff795c}}</style>
+<script>
+const outcomes=['Deployment successful. The dashboard remains suspiciously green.','Rollback complete. Nobody saw a thing.','Deployed! A single alert has entered the chat.','Success! Please enjoy your five minutes of confidence.','Deployment failed successfully. The team is calling it a learning opportunity.'];
+const button=document.querySelector<HTMLButtonElement>('#deploy')!;button.addEventListener('click',()=>{button.disabled=true;const result=document.querySelector('#result')!;const light=document.querySelector('#light')!;light.classList.add('running');result.textContent='Packaging confidence…';setTimeout(()=>result.textContent='Deploying to imaginary production…',900);setTimeout(()=>result.textContent='Checking the vibes…',1800);setTimeout(()=>{result.textContent=outcomes[Math.floor(Math.random()*outcomes.length)];light.classList.remove('running');button.disabled=false},2800)});
+</script>

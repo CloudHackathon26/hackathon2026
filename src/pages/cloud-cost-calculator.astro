@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Cloud Cost Calculator" number="04" eyebrow="Financial forecasting-ish" description="Discover what your imaginary infrastructure might cost. Bring imaginary money.">
+<section class="app-card"><div class="card-copy"><span class="micro">YOUR ENTIRELY FICTIONAL BILL</span><h2>Brace for the invoice.</h2><p id="result" class="result" aria-live="polite">One click away from a very creative accounting exercise.</p><button class="action" id="calculate">CALCULATE COST <span>↗</span></button><span class="small-note">NOT ACTUAL PRICING. NOT EVEN CLOSE.</span></div><div class="visual"><span class="glyph">£</span><span class="visual-label">FIG. 04 / COST OPTIMISATION*</span></div></section>
+</Layout>
+<script>
+const items=['idle development environments','data egress to the next desk','forgotten test clusters','premium artisanal availability zones','a single very enthusiastic autoscaler','storage for logs nobody will read','the “temporary” production workaround','cross-region traffic to find a missing semicolon'];
+document.querySelector('#calculate')!.addEventListener('click',()=>{const amount=(1000+Math.floor(Math.random()*999000)).toLocaleString('en-GB');const item=items[Math.floor(Math.random()*items.length)];document.querySelector('#result')!.textContent=`£${amount}.00 this month, including a suspicious charge for ${item}.`});
+</script>

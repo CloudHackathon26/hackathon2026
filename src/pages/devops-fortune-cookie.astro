@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="DevOps Fortune Cookie" number="03" eyebrow="Wisdom as a service" description="Ancient wisdom for modern infrastructure. Crack open a little perspective.">
+<section class="app-card"><div class="card-copy"><span class="micro">YOUR FORTUNE AWAITS</span><h2>Crack one open.</h2><p id="result" class="result" aria-live="polite">The universe has something to tell you. It may be about YAML.</p><button class="action" id="fortune">OPEN A COOKIE <span>↗</span></button><span class="small-note">MAY CONTAIN TRACES OF WISDOM</span></div><div class="visual"><span class="glyph">✳</span><span class="visual-label">FIG. 03 / PROPHET AS A SERVICE</span></div></section>
+</Layout>
+<script>
+const fortunes=['A clean pipeline is in your future. Do not ask whose pipeline.','The bug you seek is hiding in the one line you did not change.','Today is a good day to clear your cache and your calendar.','Your next deployment will be uneventful. Treasure the moment.','A stranger will approve your pull request without asking for another screenshot.','The answer is within you. Or in the logs. Probably the logs.','You will soon find the missing semicolon and inner peace.','The cloud is just someone else’s very expensive computer.','A rollback today is a learning opportunity tomorrow.','Your YAML indentation will align with the stars.'];
+let last=-1;document.querySelector('#fortune')!.addEventListener('click',()=>{let next;do{next=Math.floor(Math.random()*fortunes.length)}while(next===last);last=next;document.querySelector('#result')!.textContent=`“${fortunes[next]}”`});
+</script>

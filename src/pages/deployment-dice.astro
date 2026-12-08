@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Deployment Dice" number="01" eyebrow="Leave it to chance" description="When the pipeline has you questioning everything, let the dice make the next move.">
+  <section class="app-card"><div class="card-copy"><span class="micro">THE NEXT MOVE IS YOURS. SORT OF.</span><h2>Roll with it.</h2><p id="result" class="result" aria-live="polite">Six sides. Infinite possibilities. One questionable decision.</p><button class="action" id="roll">ROLL THE DICE <span>↗</span></button><span class="small-note">NO CHANGE REQUEST REQUIRED</span></div><div class="visual"><div class="scene"><div class="cube" id="cube"><div class="face front">BUILD</div><div class="face back">TEST</div><div class="face right">DEPLOY</div><div class="face left">RETRY</div><div class="face top">ROLLBACK</div><div class="face bottom">COFFEE</div></div></div><span class="visual-label">FIG. 01 / FATE AS A SERVICE</span></div></section>
+</Layout>
+<style>
+.scene{width:140px;height:140px;perspective:800px;z-index:1}.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-30deg);transition:transform 2s cubic-bezier(.18,.7,.18,1)}.face{position:absolute;width:140px;height:140px;background:#bdf56f;border:2px solid #17241a;color:#17241a;display:flex;align-items:center;justify-content:center;font:700 16px 'DM Mono',monospace;box-shadow:inset 0 0 35px #7cae46}.front{transform:translateZ(70px)}.back{transform:rotateY(180deg) translateZ(70px)}.right{transform:rotateY(90deg) translateZ(70px)}.left{transform:rotateY(-90deg) translateZ(70px)}.top{transform:rotateX(90deg) translateZ(70px)}.bottom{transform:rotateX(-90deg) translateZ(70px)}
+</style>
+<script>
+const choices = [{name:'Build',x:0,y:0},{name:'Test',x:0,y:180},{name:'Deploy',x:0,y:-90},{name:'Retry',x:0,y:90},{name:'Rollback',x:-90,y:0},{name:'Coffee',x:90,y:0}];
+let turns=0;
+const button=document.querySelector<HTMLButtonElement>('#roll')!;
+button.addEventListener('click',()=>{const choice=choices[Math.floor(Math.random()*choices.length)];turns++;button.disabled=true;document.querySelector('#result')!.textContent='Consulting the cube…';(document.querySelector('#cube') as HTMLElement).style.transform=`rotateX(${turns*720+choice.x}deg) rotateY(${turns*720+choice.y}deg)`;setTimeout(()=>{document.querySelector('#result')!.textContent=`Your next move: ${choice.name}.`;button.disabled=false},2000)});
+</script>

@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Incident Generator" number="02" eyebrow="Controlled chaos" description="A fresh production emergency, lovingly assembled for your on-call imagination.">
+<section class="app-card"><div class="card-copy"><span class="micro">SIMULATED INCIDENT / SEV: MAYBE</span><h2>It's always DNS. Until it isn't.</h2><p id="result" class="result" aria-live="polite">Your next incident is waiting to happen.</p><button class="action" id="generate">GENERATE INCIDENT <span>↗</span></button><span class="small-note">ALL INCIDENTS ARE FICTIONAL. PROBABLY.</span></div><div class="visual"><span class="glyph">⚠</span><span class="visual-label">FIG. 02 / EVERYTHING IS FINE</span></div></section>
+</Layout>
+<script>
+const incidents=['The AKS cluster has scaled to 4,000 nodes because someone named a pod “urgent”.','Your TLS certificate expired during a live demo. The renewal ticket is thriving in the backlog.','The graduate made the production storage bucket public. It now has more visitors than the company website.','An Azure Landing Zone policy has decided every resource is non-compliant, including itself.','The AWS Landing Zone has inherited a tag policy requiring a tag called “untagged”.','Palo Alto has blocked all traffic except the status page, which confidently reports everything is healthy.','The service mesh is routing every request to the one pod that is still starting.','The API gateway has begun rate-limiting the health check. Every service is now technically unhealthy.','ECP has deployed the same configuration to every environment, including the office coffee machine.','A Kubernetes namespace has been deleted to save money. It was production.'];
+document.querySelector('#generate')!.addEventListener('click',()=>{document.querySelector('#result')!.textContent=incidents[Math.floor(Math.random()*incidents.length)]});
+</script>
