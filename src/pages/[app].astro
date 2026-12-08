@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+export function getStaticPaths() {
+const apps = [
+  { path: 'pipeline-excuse-generator', title: 'Pipeline Excuse Generator', description: 'Find a reason the build failed.', heading: 'It worked on my machine.', action: 'GENERATE EXCUSE', icon: '⚙', initial: 'The pipeline is waiting for an explanation.', options: [
+    'The cache was feeling nostalgic.',
+    'A dependency updated itself and chose chaos.',
+    'The build agent is still processing its feelings.',
+    'Mercury is in retrograde and so is Node.',
+    'The tests passed locally, which is basically the same thing.',
+    'A YAML space went missing during the night.',
+  ] },
+  { path: 'on-call-bingo', title: 'On-Call Bingo', description: 'Mark off the moments of an eventful shift.', heading: 'Eyes down, alerts up.', action: 'NEW CARD', icon: '▦', initial: 'Tap a square when it happens.', kind: 'bingo', options: [
+    'It was DNS', 'False alarm', 'Certificate expired', 'Someone says “quick fix”', 'Alert at dinner', 'Restart fixes it', 'Missing runbook', 'Rollback time', 'Works locally', 'Mystery traffic', 'Permission denied', 'Full disk', 'Cache strikes again', 'Who owns this?', 'Quiet shift jinx', 'Unexpected deploy', 'Dashboard is green', 'One last alert',
+  ] },
+  { path: 'cloud-acronym-translator', title: 'Cloud Acronym Translator', description: 'Decode entirely invented jargon.', heading: 'Sounds enterprise-ready.', action: 'TRANSLATE', icon: '⌘', initial: 'Acronyms are standing by.', options: [
+    'CLOUD: Carefully Layered Outages Under Development.',
+    'POD: Probably Operational Deployment.',
+    'SRE: Someone Restart Everything.',
+    'IAM: I Approve Maybe.',
+    'YAML: Yet Another Mysterious Layout.',
+    'VPC: Very Private Confusion.',
+  ] },
+  { path: 'change-request-roulette', title: 'Change Request Roulette', description: 'Spin up a fictional change request.', heading: 'What could go wrong?', action: 'SPIN THE CHANGE', icon: '↻', initial: 'Your change request awaits its destiny.', options: [
+    'Change: rename production. Risk: high. Approvals: everyone. Rollback: pretend it was staging.',
+    'Change: upgrade the coffee machine. Risk: critical. Approvals: on-call. Rollback: tea.',
+    'Change: delete a “temporary” cluster. Risk: unknowable. Approvals: its mystery owner. Rollback: hope.',
+    'Change: update one firewall rule. Risk: spicy. Approvals: security and a witness. Rollback: undo, quickly.',
+    'Change: refresh a certificate. Risk: medium. Approvals: the calendar. Rollback: locate the old key.',
+  ] },
+  { path: 'alert-fatigue-meter', title: 'Alert Fatigue Meter', description: 'See how many alerts it takes.', heading: 'Another one.', action: 'SEND AN ALERT', icon: '!', initial: '0 alerts. The team is refreshed.', kind: 'alerts', options: [] },
+  { path: 'pod-name-generator', title: 'Pod Name Generator', description: 'Name your next imaginary pod.', heading: 'Ready for deployment.', action: 'GENERATE NAME', icon: '⬡', initial: 'A very serious pod name is waiting.', kind: 'pod', options: [] },
+  { path: 'meeting-escape-generator', title: 'Meeting Escape Generator', description: 'Find a reason to leave the meeting.', heading: 'Sorry, I have to jump.', action: 'FIND AN EXIT', icon: '↗', initial: 'Your escape route is loading.', options: [
+    'I need to check on a deployment that is looking at me strangely.',
+    'My on-call dashboard has started making a new noise.',
+    'I promised the cluster a little one-to-one time.',
+    'A certificate needs emotional support before it expires.',
+    'I have to investigate why staging is calling itself production.',
+    'The pipeline has summoned me. It sounds urgent.',
+  ] },
+  { path: 'status-page-simulator', title: 'Status Page Simulator', description: 'Everything is operational. Probably.', heading: 'All systems operational.', action: 'POST AN UPDATE', icon: '●', initial: 'All systems operational. No incidents reported.', options: [
+    'All systems operational. We are investigating reports that the dashboard is on fire.',
+    'All systems operational. Some users may notice a brief absence of systems.',
+    'All systems operational. The database is taking a well-earned break.',
+    'All systems operational. Our engineers are negotiating with the load balancer.',
+    'All systems operational. Updates may be delayed while we locate the update service.',
+  ] },
+];
+
+  return apps.map((app) => ({ params: { app: app.path }, props: { app } }));
+}
+const { app } = Astro.props;
+---
+<Layout title={app.title} description={app.description}>
+  <section class="app-card" data-app={app.kind || 'generator'} data-options={JSON.stringify(app.options)}>
+    <div class="card-copy">
+      <h2>{app.heading}</h2>
+      <button class="action" id="run-action">{app.action} <span aria-hidden="true">↗</span></button>
+      {app.kind === 'alerts' && <button class="reset" id="reset-alerts">Reset meter</button>}
+    </div>
+    {app.kind === 'bingo' ? (
+      <div class="bingo" id="bingo" aria-label="On-call bingo card"></div>
+    ) : (
+      <div class="visual"><span class="glyph" aria-hidden="true">{app.icon}</span></div>
+    )}
+    <p id="result" class="result app-result" aria-live="polite">{app.initial}</p>
+  </section>
+</Layout>
+<style>
+  .reset{margin-top:14px;border:0;padding:4px 0;background:none;color:#bdf56f;text-decoration:underline;cursor:pointer}
+  .reset:focus-visible,.bingo :global(button:focus-visible){outline:3px solid white;outline-offset:2px}
+  .bingo{padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;align-content:center;border-left:1px solid #3b4b3b}
+  .bingo :global(button){width:100%;min-width:0;min-height:80px;aspect-ratio:1;padding:8px;border:1px solid #586b53;background:#223027;color:#e8eee7;font-size:13px;line-height:1.2;overflow-wrap:anywhere;cursor:pointer}
+  .bingo :global(button[aria-pressed="true"]){background:#bdf56f;color:#152011;border-color:#bdf56f}
+  @media(max-width:700px){.bingo{order:1;padding:12px;border-left:0;border-top:1px solid #3b4b3b}.bingo :global(button){min-height:70px;font-size:12px}}
+</style>
+<script>
+  const card = document.querySelector<HTMLElement>('[data-app]')!;
+  const result = document.querySelector<HTMLElement>('#result')!;
+  const action = document.querySelector<HTMLButtonElement>('#run-action')!;
+  const options: string[] = JSON.parse(card.dataset.options || '[]');
+  const kind = card.dataset.app;
+  let last = -1;
+  let alerts = 0;
+  function choose(items: string[]) {
+    let next = Math.floor(Math.random() * items.length);
+    if (items.length > 1 && next === last) next = (next + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length;
+    last = next;
+    return items[next];
+  }
+  function newBingo() {
+    const board = document.querySelector<HTMLElement>('#bingo')!;
+    const shuffled = [...options];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    board.replaceChildren(...shuffled.slice(0, 9).map((label) => {
+      const square = document.createElement('button');
+      square.type = 'button';
+      square.textContent = label;
+      square.setAttribute('aria-pressed', 'false');
+      square.addEventListener('click', () => {
+        square.setAttribute('aria-pressed', String(square.getAttribute('aria-pressed') !== 'true'));
+        const marked = Array.from(board.querySelectorAll('button'), (button) => button.getAttribute('aria-pressed') === 'true');
+        const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+        result.textContent = lines.some((line) => line.every((index) => marked[index])) ? 'Bingo! You survived an eventful shift.' : 'Tap a square when it happens.';
+      });
+      return square;
+    }));
+    result.textContent = 'Tap a square when it happens.';
+  }
+  if (kind === 'bingo') newBingo();
+  action.addEventListener('click', () => {
+    if (kind === 'bingo') return newBingo();
+    if (kind === 'alerts') {
+      alerts++;
+      const mood = alerts < 3 ? 'The team is refreshed.' : alerts < 6 ? 'Someone is checking the dashboard.' : alerts < 10 ? 'The team is getting suspicious.' : 'The alerts have become background music.';
+      result.textContent = `${alerts} ${alerts === 1 ? 'alert' : 'alerts'}. ${mood}`;
+    } else if (kind === 'pod') {
+      const prefixes = ['production', 'cloud-native', 'critical', 'platform', 'resilient', 'secure'];
+      const suffixes = ['sleepy-llama', 'panic-potato', 'confused-otter', 'tiny-disaster', 'cosmic-turnip', 'brave-noodle'];
+      result.textContent = `${prefixes[Math.floor(Math.random() * prefixes.length)]}-${suffixes[Math.floor(Math.random() * suffixes.length)]}-${Math.random().toString(36).slice(2, 7)}`;
+    } else {
+      result.textContent = choose(options);
+    }
+  });
+  document.querySelector('#reset-alerts')?.addEventListener('click', () => {
+    alerts = 0;
+    result.textContent = '0 alerts. The team is refreshed.';
+  });
+</script>

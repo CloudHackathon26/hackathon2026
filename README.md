@@ -1,14 +1,22 @@
 # Cloud Platform Side Quests
 
-Five independent Astro apps for a little infrastructure-themed fun:
+Thirteen independent Astro apps for a little infrastructure-themed fun:
 
 - `/deployment-dice/`
 - `/incident-generator/`
 - `/devops-fortune-cookie/`
 - `/cloud-cost-calculator/`
 - `/emergency-deployment-button/`
+- `/pipeline-excuse-generator/`
+- `/on-call-bingo/`
+- `/cloud-acronym-translator/`
+- `/change-request-roulette/`
+- `/alert-fatigue-meter/`
+- `/pod-name-generator/`
+- `/meeting-escape-generator/`
+- `/status-page-simulator/`
 
-Find links to all five apps at `/shh/`.
+Find links to all the apps on the home page.
 
 Run locally with `npm install` and `npm run dev`. Build with `npm run build`.
 
