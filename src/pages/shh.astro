@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const apps = [
+  { name: 'Deployment Dice', path: 'deployment-dice', description: 'Let the dice decide your next move.' },
+  { name: 'Incident Generator', path: 'incident-generator', description: 'Create an incident without the actual outage.' },
+  { name: 'DevOps Fortune Cookie', path: 'devops-fortune-cookie', description: 'Find a little wisdom for your next deployment.' },
+  { name: 'Cloud Cost Calculator', path: 'cloud-cost-calculator', description: 'Explore the lighter side of cloud spending.' },
+  { name: 'Emergency Deployment Button', path: 'emergency-deployment-button', description: 'For when the deployment just cannot wait.' },
+];
+---
+
+<Layout title="Side Quests" number="00" eyebrow="Just between us" description="A small collection of distractions for the people behind the platform.">
+  <nav class="app-list" aria-label="Side quest apps">
+    {apps.map((app, index) => (
+      <a class="app-link" href={`${base}/${app.path}/`}>
+        <span class="app-number">{String(index + 1).padStart(2, '0')}</span>
+        <span class="app-details"><strong>{app.name}</strong><span>{app.description}</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </nav>
+</Layout>
+
+<style>
+  .app-list{margin:50px 0 80px;border-top:1px solid #3b4b3b}
+  .app-link{display:flex;align-items:center;gap:28px;padding:24px 18px;border-bottom:1px solid #3b4b3b;color:#e8eee7;text-decoration:none;transition:background .2s}
+  .app-link:hover{background:#19291c}.app-link:focus-visible{outline:3px solid #bdf56f;outline-offset:-3px}
+  .app-number{color:#bdf56f;font:500 11px 'DM Mono',monospace}.app-details{display:flex;flex:1;flex-direction:column;gap:6px}.app-details strong{font-size:21px;letter-spacing:-.03em}.app-details span{color:#9da99c;font-size:14px;line-height:1.5}.arrow{color:#bdf56f;font-size:24px}
+  @media(max-width:700px){.app-list{margin:18px 0 20px}.app-link{gap:12px;padding:10px}.app-details{gap:2px}.app-details strong{font-size:17px}.app-details span{font-size:12px;line-height:1.3}}
+</style>
