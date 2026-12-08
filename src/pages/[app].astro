@@ -39,12 +39,14 @@ const apps = [
     'I have to investigate why staging is calling itself production.',
     'The pipeline has summoned me. It sounds urgent.',
   ] },
-  { path: 'status-page-simulator', title: 'Status Page Simulator', description: 'Everything is operational. Probably.', heading: 'All systems operational.', action: 'POST AN UPDATE', icon: '●', initial: 'All systems operational. No incidents reported.', options: [
-    'All systems operational. We are investigating reports that the dashboard is on fire.',
-    'All systems operational. Some users may notice a brief absence of systems.',
-    'All systems operational. The database is taking a well-earned break.',
-    'All systems operational. Our engineers are negotiating with the load balancer.',
-    'All systems operational. Updates may be delayed while we locate the update service.',
+  { path: 'status-page-simulator', title: 'Status Page Simulator', description: 'A reassuring view of imaginary services.', heading: 'All systems operational.', action: 'POST AN UPDATE', icon: '●', initial: 'All systems operational. No incidents reported.', kind: 'status', options: [
+    'The dashboard is looking a little warm. Engineers are investigating.',
+    'Some users may notice slower responses while the load balancer considers its options.',
+    'Updates may be delayed while we locate the update service.',
+    'The database is taking an unscheduled break. Services are unavailable.',
+    'The dashboard is on fire. The fire is currently preventing access to the dashboard.',
+    'Services have recovered. The load balancer has agreed to cooperate.',
+    'Everything is running smoothly. We are trying not to mention it too loudly.',
   ] },
 ];
 
@@ -61,6 +63,11 @@ const { app } = Astro.props;
     </div>
     {app.kind === 'bingo' ? (
       <div class="bingo" id="bingo" aria-label="On-call bingo card"></div>
+    ) : app.kind === 'status' ? (
+      <div class="visual status-visual" data-status="green" aria-label="Current status: operational">
+        <div class="status-lights" aria-hidden="true"><span class="lamp red"></span><span class="lamp amber"></span><span class="lamp green"></span></div>
+        <span class="status-label">Operational</span>
+      </div>
     ) : (
       <div class="visual"><span class="glyph" aria-hidden="true">{app.icon}</span></div>
     )}
@@ -69,11 +76,18 @@ const { app } = Astro.props;
 </Layout>
 <style>
   .reset{margin-top:14px;border:0;padding:4px 0;background:none;color:#bdf56f;text-decoration:underline;cursor:pointer}
+  .status-visual{flex-direction:column;gap:16px}
+  .status-lights{position:relative;z-index:1;display:flex;gap:14px;padding:14px 18px;background:#101713;border:1px solid #485847;border-radius:12px}
+  .lamp{width:34px;height:34px;border-radius:50%;opacity:.2}
+  .lamp.red{background:#f16c5d}.lamp.amber{background:#f3bc4d}.lamp.green{background:#bdf56f}
+  .status-visual[data-status="red"] .red,.status-visual[data-status="amber"] .amber,.status-visual[data-status="green"] .green{opacity:1;box-shadow:0 0 18px currentColor}
+  .status-visual[data-status="red"]{color:#f16c5d}.status-visual[data-status="amber"]{color:#f3bc4d}.status-visual[data-status="green"]{color:#bdf56f}
+  .status-label{position:relative;z-index:1;font:500 12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
   .reset:focus-visible,.bingo :global(button:focus-visible){outline:3px solid white;outline-offset:2px}
   .bingo{padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;align-content:center;border-left:1px solid #3b4b3b}
   .bingo :global(button){width:100%;min-width:0;min-height:80px;aspect-ratio:1;padding:8px;border:1px solid #586b53;background:#223027;color:#e8eee7;font-size:13px;line-height:1.2;overflow-wrap:anywhere;cursor:pointer}
   .bingo :global(button[aria-pressed="true"]){background:#bdf56f;color:#152011;border-color:#bdf56f}
-  @media(max-width:700px){.bingo{order:1;padding:12px;border-left:0;border-top:1px solid #3b4b3b}.bingo :global(button){min-height:70px;font-size:12px}}
+  @media(max-width:700px){.bingo{order:1;padding:12px;border-left:0;border-top:1px solid #3b4b3b}.bingo :global(button){min-height:70px;font-size:12px}.status-visual{height:145px;min-height:145px;gap:8px}.status-lights{padding:8px 14px}.lamp{width:24px;height:24px}}
 </style>
 <script>
   const card = document.querySelector<HTMLElement>('[data-app]')!;
@@ -83,6 +97,29 @@ const { app } = Astro.props;
   const kind = card.dataset.app;
   let last = -1;
   let alerts = 0;
+  const alertMoods = [
+    'The team is refreshed.',
+    'Someone is checking the dashboard.',
+    'The team is getting suspicious.',
+    'The alerts have become background music.',
+    'Someone asks if the threshold is correct.',
+    'The on-call engineer makes a cup of tea.',
+    'The dashboard has been promoted to a second monitor.',
+    'The team starts recognising alerts by their sound.',
+    'Someone suggests tuning the alerts. Again.',
+    'The pager gets its own chair.',
+    'Halfway there. The tea is cold.',
+    'The incident channel has discovered a new emoji.',
+    'The dashboard is now mostly red, with tasteful green accents.',
+    'The team is considering a career in gardening.',
+    'Someone has muted the alert about muted alerts.',
+    'The pager is invited to the retrospective.',
+    'The runbook now simply says “good luck”.',
+    'The alert sound is playing in everyone’s dreams.',
+    'The team and the dashboard are no longer speaking.',
+    'One more alert and the pager gets a promotion.',
+    'Maximum alert fatigue reached. Time for a reset.',
+  ];
   function choose(items: string[]) {
     let next = Math.floor(Math.random() * items.length);
     if (items.length > 1 && next === last) next = (next + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length;
@@ -115,9 +152,20 @@ const { app } = Astro.props;
   action.addEventListener('click', () => {
     if (kind === 'bingo') return newBingo();
     if (kind === 'alerts') {
-      alerts++;
-      const mood = alerts < 3 ? 'The team is refreshed.' : alerts < 6 ? 'Someone is checking the dashboard.' : alerts < 10 ? 'The team is getting suspicious.' : 'The alerts have become background music.';
+      alerts = Math.min(alerts + 1, 100);
+      const mood = alertMoods[Math.floor(alerts / 5)];
       result.textContent = `${alerts} ${alerts === 1 ? 'alert' : 'alerts'}. ${mood}`;
+      action.disabled = alerts === 100;
+    } else if (kind === 'status') {
+      const update = choose(options);
+      const level = ['amber', 'amber', 'amber', 'red', 'red', 'green', 'green'][options.indexOf(update)];
+      const label = { green: 'Operational', amber: 'Degraded performance', red: 'Major outage' }[level]!;
+      const visual = document.querySelector<HTMLElement>('.status-visual')!;
+      visual.dataset.status = level;
+      visual.setAttribute('aria-label', `Current status: ${label}`);
+      visual.querySelector('.status-label')!.textContent = label;
+      card.querySelector('h2')!.textContent = label + '.';
+      result.textContent = update;
     } else if (kind === 'pod') {
       const prefixes = ['production', 'cloud-native', 'critical', 'platform', 'resilient', 'secure'];
       const suffixes = ['sleepy-llama', 'panic-potato', 'confused-otter', 'tiny-disaster', 'cosmic-turnip', 'brave-noodle'];
@@ -128,6 +176,7 @@ const { app } = Astro.props;
   });
   document.querySelector('#reset-alerts')?.addEventListener('click', () => {
     alerts = 0;
+    action.disabled = false;
     result.textContent = '0 alerts. The team is refreshed.';
   });
 </script>
