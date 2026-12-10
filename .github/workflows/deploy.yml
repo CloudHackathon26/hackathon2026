@@ -3,8 +3,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      voting:
+        description: Show or hide the Vote here button
+        type: choice
+        options:
+          - unchanged
+          - show
+          - hide
+        default: unchanged
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -15,6 +24,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update voting setting
+        if: github.event_name == 'workflow_dispatch' && inputs.voting != 'unchanged'
+        env:
+          VOTING: ${{ inputs.voting }}
+        run: |
+          if [ "$VOTING" = "show" ]; then printf '{"enabled":true}\n' > public/voting.json; else printf '{"enabled":false}\n' > public/voting.json; fi
+          if ! git diff --quiet -- public/voting.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add public/voting.json
+            git commit -m "Update voting visibility"
+            git push origin HEAD:main
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
